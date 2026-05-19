@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    container_name: passforge-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+ 
+  frontend:
+    build: ./frontend
+    container_name: passforge-ui
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    depends_on:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+ 

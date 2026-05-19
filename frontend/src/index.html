@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassForge — Password Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <span class="wordmark">PassForge</span>
+    <h1>Password Intelligence</h1>
+    <p class="tagline">// entropy analysis · pattern detection · secure generation</p>
+  </header>
+
+  <div class="card" id="app">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="analyze">Analyze</button>
+      <button class="tab" data-tab="generate">Generate</button>
+    </div>
+
+    <!-- ── Analyze panel ── -->
+    <div class="panel active" id="panel-analyze">
+      <div class="input-row">
+        <div class="pw-wrap">
+          <input type="password" id="pw-input" placeholder="Type or paste your password…" autocomplete="off" spellcheck="false" />
+          <button class="toggle-vis" id="toggle-vis" title="Show/hide">◉</button>
+        </div>
+        <button class="btn-primary" id="analyze-btn">Analyze</button>
+      </div>
+
+      <div id="analyze-result"></div>
+    </div>
+
+    <!-- ── Generate panel ── -->
+    <div class="panel" id="panel-generate">
+      <div class="length-row">
+        <span class="length-label">Length</span>
+        <input type="range" id="gen-length" min="8" max="64" value="20" />
+        <span class="length-val" id="len-display">20</span>
+      </div>
+
+      <div class="options-grid">
+        <label class="option-toggle active" id="opt-upper">
+          <input type="checkbox" checked />
+          <span class="toggle-indicator">✓</span>
+          <span class="option-label">Uppercase</span>
+          <span class="option-desc">A–Z</span>
+        </label>
+        <label class="option-toggle active" id="opt-digits">
+          <input type="checkbox" checked />
+          <span class="toggle-indicator">✓</span>
+          <span class="option-label">Digits</span>
+          <span class="option-desc">0–9</span>
+        </label>
+        <label class="option-toggle active" id="opt-symbols">
+          <input type="checkbox" checked />
+          <span class="toggle-indicator">✓</span>
+          <span class="option-label">Symbols</span>
+          <span class="option-desc">!@#…</span>
+        </label>
+        <label class="option-toggle" id="opt-noambig">
+          <input type="checkbox" />
+          <span class="toggle-indicator"></span>
+          <span class="option-label">No ambiguous</span>
+          <span class="option-desc">0O 1lI</span>
+        </label>
+      </div>
+
+      <button class="btn-primary" id="gen-btn" style="width:100%">Generate Password</button>
+
+      <div class="gen-output">
+        <span class="gen-pw empty" id="gen-pw-display">Click Generate to create a password</span>
+        <button class="btn-copy" id="copy-btn" style="display:none">Copy</button>
+      </div>
+      <div class="gen-meta" id="gen-meta" style="display:none">
+        <span class="gen-meta-item">Entropy: <span class="gen-meta-val" id="gen-entropy">—</span> bits</span>
+        <span class="gen-meta-item">Score: <span class="gen-meta-val" id="gen-score">—</span>/100</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>analysis runs server-side · passwords never stored or logged</footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
